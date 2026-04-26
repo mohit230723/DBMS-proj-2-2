@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Trains - Railway Reservation</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">🚂 <span>Rail</span>Reserve</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/search.html" class="active">Search Trains</a></li>
+      <li><a href="/passengers.html">Passengers</a></li>
+      <li><a href="/booking.html">Book Ticket</a></li>
+      <li><a href="/bookings.html">My Bookings</a></li>
+      <li><a href="/admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>🔍 Search Trains</h1>
+      <p>Find trains between stations</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="card">
+      <h2>Search by Route</h2>
+      <form id="searchForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="source">Source Station</label>
+            <select id="source" required></select>
+          </div>
+          <div class="form-group">
+            <label for="destination">Destination Station</label>
+            <select id="destination" required></select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="searchBtn">Search Trains</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card" id="resultsCard" style="display:none;">
+      <h2>Search Results</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Train ID</th>
+            <th>Train Name</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Total Seats</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+      <div id="noResults" class="empty" style="display:none;">No trains found for this route.</div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

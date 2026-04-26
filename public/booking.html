@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Ticket - Railway Reservation</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">🚂 <span>Rail</span>Reserve</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/search.html">Search Trains</a></li>
+      <li><a href="/passengers.html">Passengers</a></li>
+      <li><a href="/booking.html" class="active">Book Ticket</a></li>
+      <li><a href="/bookings.html">My Bookings</a></li>
+      <li><a href="/admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>🎫 Book a Ticket</h1>
+      <p>Select passenger, train, and travel details</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="card">
+      <h2>Booking Form</h2>
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="passenger">Passenger</label>
+            <select id="passenger" required></select>
+          </div>
+          <div class="form-group">
+            <label for="train">Train</label>
+            <select id="train" required></select>
+          </div>
+          <div class="form-group">
+            <label for="source">Source Station</label>
+            <select id="source" required></select>
+          </div>
+          <div class="form-group">
+            <label for="destination">Destination Station</label>
+            <select id="destination" required></select>
+          </div>
+          <div class="form-group">
+            <label for="journeyDate">Journey Date</label>
+            <input type="date" id="journeyDate" required>
+          </div>
+          <div class="form-group">
+            <label for="coachType">Coach Type</label>
+            <select id="coachType" required>
+              <option value="">Select Coach</option>
+              <option value="Sleeper">Sleeper</option>
+              <option value="AC">AC</option>
+              <option value="General">General</option>
+              <option value="First Class">First Class</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 style="margin-top:1.5rem;">Payment Details (Simulated)</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" value="500" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="paymentMode">Payment Mode</label>
+            <select id="paymentMode" required>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="bookBtn">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/booking.js"></script>
+</body>
+</html>

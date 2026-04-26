@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Railway Reservation</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">🚂 <span>Rail</span>Reserve</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/search.html">Search Trains</a></li>
+      <li><a href="/passengers.html">Passengers</a></li>
+      <li><a href="/booking.html">Book Ticket</a></li>
+      <li><a href="/bookings.html">My Bookings</a></li>
+      <li><a href="/admin.html" class="active">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>⚙️ Admin Dashboard</h1>
+      <p>Manage trains, view schedules, and staff</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-value" id="statTrains">-</div>
+        <div class="stat-label">Total Trains</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statPassengers">-</div>
+        <div class="stat-label">Passengers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statBookings">-</div>
+        <div class="stat-label">Bookings</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statStaff">-</div>
+        <div class="stat-label">Staff</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('trains')" id="tab-trains">Trains</button>
+      <button class="tab-btn" onclick="switchTab('schedules')" id="tab-schedules">Schedules</button>
+      <button class="tab-btn" onclick="switchTab('staff')" id="tab-staff">Staff</button>
+    </div>
+
+    <!-- Trains Tab -->
+    <div class="tab-content active" id="content-trains">
+      <div class="card">
+        <h2 id="trainFormTitle">Add New Train</h2>
+        <form id="trainForm">
+          <input type="hidden" id="trainEditId">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="trainName">Train Name</label>
+              <input type="text" id="trainName" required placeholder="e.g. Rajdhani Express">
+            </div>
+            <div class="form-group">
+              <label for="totalSeats">Total Seats</label>
+              <input type="number" id="totalSeats" required min="1" placeholder="e.g. 500">
+            </div>
+            <div class="form-group">
+              <label for="trainSource">Source Station</label>
+              <select id="trainSource" required></select>
+            </div>
+            <div class="form-group">
+              <label for="trainDest">Destination Station</label>
+              <select id="trainDest" required></select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="trainSubmitBtn">Add Train</button>
+            <button type="button" class="btn btn-secondary" id="trainCancelBtn" style="display:none;" onclick="cancelTrainEdit()">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>All Trains</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Source</th>
+              <th>Destination</th>
+              <th>Seats</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="trainsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Schedules Tab -->
+    <div class="tab-content" id="content-schedules">
+      <div class="card">
+        <h2>Train Schedules</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Train</th>
+              <th>Station</th>
+              <th>Arrival</th>
+              <th>Departure</th>
+              <th>Day</th>
+            </tr>
+          </thead>
+          <tbody id="schedulesBody"></tbody>
+        </table>
+        <div id="emptySchedules" class="empty" style="display:none;">No schedules found.</div>
+      </div>
+    </div>
+
+    <!-- Staff Tab -->
+    <div class="tab-content" id="content-staff">
+      <div class="card">
+        <h2>Station Staff</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Station</th>
+              <th>Salary (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="staffBody"></tbody>
+        </table>
+        <div id="emptyStaff" class="empty" style="display:none;">No staff records found.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
