@@ -8,8 +8,9 @@
 - No code written yet
 
 ## Decisions Made
-- Stack: Node.js + Express + MySQL + vanilla HTML/CSS/JS frontend
-- Database: local MySQL (`railway_db`)
+- Stack: Node.js + Express + Supabase (PostgreSQL) + vanilla HTML/CSS/JS frontend
+- Database: Supabase (user creates tables manually via SQL Editor)
+- Schema: based on user's existing `ok.sql` file, converted to PostgreSQL
 - No auth system — out of scope
 
 ## Known Issues

@@ -6,7 +6,7 @@
 A full-stack Railway Reservation System web application built for a DBMS academic project. It uses a MySQL relational database with proper normalization (3NF), foreign keys, and dynamic seat management. The frontend provides clean forms and tables to manage passengers, trains, bookings, payments, schedules, and staff. Priority is database correctness and query functionality over UI polish.
 
 ## Goals
-1. Design a normalized relational database (`railway_db`) with 7 core tables: Station, Train, Passenger, Booking, Payment, Staff, Train_Schedule
+1. Design a normalized relational database on **Supabase (PostgreSQL)** with 7 core tables: Station, Train, Passenger, Booking, Payment, Staff, Train_Schedule (user creates tables manually via Supabase SQL Editor)
 2. Build a Node.js/Express backend with RESTful APIs performing CRUD operations via parameterized SQL queries
 3. Build a clean frontend with pages for Home, Search Trains, Passenger Management, Booking, View Bookings, and Admin Dashboard
 4. Implement a booking system with automatic seat assignment and dynamic availability
@@ -17,7 +17,7 @@ A full-stack Railway Reservation System web application built for a DBMS academi
 - Real payment gateway integration
 - Real railway API integration
 - User authentication / login system
-- Deployed/cloud database — local MySQL only
+- Self-hosted database — using Supabase (managed PostgreSQL)
 - Elaborate UI animations or design — this is a DBMS-focused project
 
 ## Users
@@ -25,8 +25,8 @@ A full-stack Railway Reservation System web application built for a DBMS academi
 - **Admin**: Add/update trains, manage passengers, view staff, access dashboard
 
 ## Constraints
-- MySQL database running locally
-- Node.js + Express backend
+- Supabase project (PostgreSQL) — user creates tables manually
+- Node.js + Express backend with `@supabase/supabase-js` client
 - Academic project — must demonstrate relational DB concepts (normalization, foreign keys, joins, CRUD)
 - Query response time < 2 seconds
 - Parameterized queries (SQL injection prevention)
